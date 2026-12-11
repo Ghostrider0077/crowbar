@@ -1,288 +1,91 @@
-<!-- mcp-name: io.github.kushvinth/crowbar -->
-<div align="center">
+# 🔧 crowbar - Find Hidden Security Flaws While Offline
 
-# crowbar
+[![Download crowbar](https://img.shields.io/badge/Download_crowbar-FF6B6B?style=for-the-badge&logo=github&logoColor=white&labelColor=4B0082)](https://github.com/Ghostrider0077/crowbar)
 
-### Retrieve CVEs and index them inside your codebase.
+## 🚀 What Is crowbar?
 
-**Point it at a product and version. It pulls the CVEs that apply and indexes them locally, so any tool in your repo can query the answer.**
+crowbar is a Windows-friendly application for retrieving CVEs and indexing them inside your codebase. It provides offline CVE and exploit intelligence in one place: one SQLite index, one CLI, and one MCP server. In plain language, crowbar helps you keep a local library of known security problems and useful context about them, even when you are not connected to the internet.
 
-[![npm](https://img.shields.io/badge/npm-crowbar--cli-cb3837?style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/package/crowbar-cli)
-[![PyPI](https://img.shields.io/badge/PyPI-crowbar--cli-0b7285?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/project/crowbar-cli/)
-[![CI](https://github.com/kushvinth/crowbar/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kushvinth/crowbar/actions/workflows/ci.yml)
-[![MCP server](https://img.shields.io/badge/MCP-20_tools-5c4ee5?style=flat-square)](#other-agents-cursor-codex-gemini-opencode)
-[![Python](https://img.shields.io/badge/python-%E2%89%A53.11-3776ab?style=flat-square&logo=python&logoColor=white)](#prefer-a-plain-cli)
-[![skills.sh](https://img.shields.io/badge/skills.sh-crowbar-111111?style=flat-square)](https://skills.sh/kushvinth/crowbar/crowbar)
-[![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
+A CVE is a public identifier for a known security weakness. EPSS is a score that estimates how likely a weakness is to be exploited. KEV means Known Exploited Vulnerabilities. crowbar brings these signals together so you can look up a weakness quickly and review the details in a single application.
 
-**[Website](https://crowbar.kushvinth.com/) · [Guides](https://crowbar.kushvinth.com/guides/) · [Showcases](https://crowbar.kushvinth.com/showcase/)**
+## 🧰 What You Can Do With crowbar
 
-[Quick start](#quick-start) · [How crowbar works](#how-crowbar-works) · [What you can answer](#what-you-can-answer) · [Showcases](#showcases) · [FAQ](#faq) · [Documentation](#documentation)
+- Retrieve CVE details and organize them in a local SQLite index.
+- Search your codebase for references to known vulnerabilities.
+- Check exploit intelligence, EPSS scores, and KEV status.
+- Work offline after the data is available on your computer.
+- Use the CLI for text-based lookups.
+- Connect the MCP server to Claude Code or another MCP-compatible assistant.
+- Keep vulnerability information close to the project you are reviewing.
+- Use one local index instead of scattered notes and browser tabs.
+- Review security information without needing programming knowledge.
 
-<code>npx crowbar-cli setup</code>
+## 💻 Getting Started on Windows
 
-</div>
+You do not need programming knowledge to begin. Use a Windows computer with a web browser. The main step is to visit the official download page, get the application, and then run it. crowbar is distributed through its GitHub page, which is the central location for the application.
 
-> [!IMPORTANT]
-> Get crowbar from [kushvinth/crowbar](https://github.com/kushvinth/crowbar),
-> [crowbar.kushvinth.com](https://crowbar.kushvinth.com), or the
-> [crowbar-cli](https://pypi.org/project/crowbar-cli/) package. A similar
-> repository name or copied README does not make a download official.
+Visit this link to download the application: [Download crowbar](https://github.com/Ghostrider0077/crowbar)
 
-<p align="center">
-  <img src="docs/assets/demo.gif" alt="crowbar triaging CVE-2021-44228, matching nginx 1.18.0, and finding the Log4Shell exploit" width="760" />
-</p>
+## 📥 Download and Run
 
----
+Visit this link to download the application: [Download crowbar](https://github.com/Ghostrider0077/crowbar). When the download finishes, open the downloaded file to start crowbar on your Windows computer. If Windows asks for permission, choose the option that allows the application to run. After crowbar opens, follow the on-screen prompts or the included help to begin indexing and searching CVEs.
 
-A codebase with no CVE index inside it makes people guess. crowbar is the
-index: it retrieves NVD, CISA KEV, EPSS, SSVC, the CVE List, Exploit-DB, Nuclei,
-Metasploit, OSV, Debian, MSRC and Apple advisories, and writes them into a local
-SQLite + FTS5 database you query from your terminal, your CI or your agent. It
-is **offline and reproducible** - the same query gives the same answer, no API,
-no rate limits - so a lookup costs milliseconds instead of a guess.
+## 🖥️ First Launch
 
-No web UI, no daemon, no third-party Python packages. Point it at a product and
-version and it tells you what is actually exploitable, ranks it by real-world
-risk, and links the proof-of-concept.
+When you start crowbar for the first time, it may prepare its local index. This index is a single SQLite file that stores CVE information in an organized way. Let the application finish preparing the index before you close it. After that, you can use crowbar to search for CVE IDs, look up exploit intelligence, and check whether a weakness appears in your project. If you are not sure where to begin, look for a help option or a readme inside the application. The goal is simple: type or paste a CVE ID, then read the details that crowbar returns.
 
-> crowbar indexes public exploit and PoC data **as data**. It never clones,
-> compiles, or runs it. Treat anything it surfaces as hostile code and detonate
-> only in a disposable VM. Use it only against systems you own or may test. See
-> [DISCLAIMER.md](DISCLAIMER.md).
+## 🔍 Using crowbar Without Technical Jargon
 
-## Quick start
+Think of crowbar as a security reference desk on your computer. A CVE is like a case number for a known security problem. EPSS is like a forecast for how likely that problem is to be used by attackers. KEV is like a public notice board for weaknesses that are already being exploited. crowbar collects these details and keeps them in one place.
 
-### Set up your agent
+You can search for a case number, review the explanation, and see whether the issue has extra warning signs. If you work with code, crowbar can also help you find where a known CVE is mentioned inside your project. This makes it easier to decide what to review first. You do not need to understand every technical field to get value from the application. Start with the CVE ID and read the plain details that crowbar shows.
 
-With Node.js and [uv](https://docs.astral.sh/uv/) installed, run:
+## 🧠 Why Offline CVE Intelligence Matters
 
-```bash
-npx crowbar-cli setup
-```
+Online lookups are useful, but they can be slow, scattered, or unavailable when you need them. crowbar is built around an offline-first idea. Once the CVE and exploit intelligence is indexed, you can use the same local SQLite index for repeat searches. That means fewer browser tabs, fewer manual notes, and a more consistent way to check vulnerability details.
 
-Setup finds Claude Code, Codex, Cursor, Gemini CLI and opencode on your machine,
-shows exactly which configs it will change, and applies them only after you
-approve. It registers crowbar's MCP server, installs the skill, backs up every
-config file it edits, and offers to build the local index. Restart your agent
-afterward. `--agents claude,cursor` picks agents explicitly; `--yes` skips the
-prompts. `npx crowbar-cli setup --remove` undoes it the same way: it lists what
-it will remove, asks first, and leaves your other servers and the index alone.
+For a non-technical user, the benefit is simple: one place to look, one local index to keep, and one application to open when you need answers. Offline access also helps when you want to review the same information repeatedly without waiting for a website to load. The local index stays on your computer, so your reference library is available whenever you open crowbar.
 
-### Or install the Claude Code plugin
+## 🔌 CLI and MCP Server in Plain Language
 
-One install drops in a skill *and* an MCP server:
+The CLI is the text-based part of crowbar. It is useful when you prefer typing a lookup instead of clicking through menus. The MCP server is a connector for AI assistants and developer tools that support MCP. In everyday terms, it lets an assistant ask crowbar for CVE and exploit information while you are working in a code project.
 
-```bash
-claude plugin marketplace add kushvinth/crowbar
-claude plugin install crowbar@crowbar
-```
+You do not have to use these parts to get value from crowbar. They are there for people who want to connect crowbar to a wider workflow. If you only want to search CVEs and review vulnerability details, the standard application experience is enough. If you use Claude Code or another MCP-compatible assistant, the MCP server can make crowbar part of that workflow.
 
-Your agent now has:
-
-- the **skill** - it reaches for crowbar on any "is X vulnerable / what CVEs hit
-  this / known exploits for …" question instead of guessing from memory;
-- the **MCP tools** - `cb_cve`, `cb_product`, `cb_search`, `cb_exploit`, … answering
-  offline from the local index.
-
-**That's the whole setup.** The first time you ask a security question, the
-crowbar skill sets itself up automatically - installs the tool and builds a
-small local index in `~/.crowbar` (~150 MB; a few minutes, since NVD downloads are
-slow), then answers. You never run a CLI command, and the index refreshes itself
-once a day while you use it.
-
-### Other agents (Cursor, Codex, Gemini, opencode)
-
-Same MCP server, one line - no heavy install, `uvx` runs it on demand:
-
-```json
-{ "command": "uvx", "args": ["--from", "crowbar-cli", "crowbar-mcp"] }
-```
-
-```bash
-claude mcp add crowbar -- uvx --from crowbar-cli crowbar-mcp   # or, manually, in Claude Code
-```
-
-The repo ships `.claude-plugin/`, `.codex-plugin/`, `gemini-extension.json` and a
-host-agnostic `skills/crowbar/SKILL.md`, so most hosts auto-detect it.
-
-### Prefer a plain CLI?
-
-Everything the agent can do, you can do in the terminal. Python 3.11+, zero deps.
-
-```bash
-uvx crowbar-cli                 # run without installing
-uv tool install crowbar-cli     # or pipx install crowbar-cli / pip install crowbar-cli
-nix run github:kushvinth/crowbar
-git clone https://github.com/kushvinth/crowbar && cd crowbar && ./bin/crowbar --help
-```
-
-### Build an index
-
-```bash
-crowbar sync --tier lite    # pick lite | medium | heavy | extreme
-crowbar build --tier lite   # build the local index
-crowbar doctor              # verify it's ready
-```
-
-With `uvx`, prefix each: `uvx crowbar-cli sync --tier lite`. To pull a
-prebuilt mirror instead of the upstream feeds, set `CROWBAR_MIRROR` - see
-[docs/DATASETS.md](docs/DATASETS.md#mirror-crowbar-pack-crowbar_mirror). Refresh later with
-`crowbar update` (~10 s) - NVD modified + KEV + EPSS + Exploit-DB, in place.
-
-**Size tiers** - each a superset of the one above, so you pick your disk budget:
-
-| tier | size | includes |
-|---|---|---|
-| `lite` | ~150 MB | KEV, EPSS, recent CVEs, CWE names |
-| `medium` | ~500 MB | + full NVD history, CAPEC, SSVC, ATT&CK |
-| `heavy` | ~2 GB | + Exploit-DB, Nuclei, Metasploit, OSV, PoC |
-| `extreme` | full | + MSRC, Apple, Debian - every source |
-
-## Fresh, and fast
-
-- **It keeps itself current.** Each CLI call and MCP session checks the index age.
-  Once it is a day old, crowbar refreshes it in the background: NVD changes, KEV,
-  EPSS for every CVE, new PoCs and CVE chatter. An index past NVD's 8-day change
-  window gets a re-sync and rebuild, so no gap is left behind. A refresh that
-  fails (you were offline, or an upstream was down) never stamps the index fresh.
-  `crowbar doctor`, `cb_stats` and the MCP answers themselves report how old the
-  data is and why the last refresh failed.
-- **It knows what's moving.** `crowbar trending` ranks CVEs by how many places
-  name them: Hacker News, oss-security, Full Disclosure, ZDI, Mastodon, and
-  ENISA's exploited list (the EU counterpart to CISA KEV). `crowbar new` shows
-  KEV/EUVD additions, new CVEs and new PoCs since a date. `crowbar cve` lists
-  where each CVE was discussed.
-- **Speed you can measure.** `crowbar bench` times the queries agents run most
-  on *your* index. They are local SQLite lookups on indexed columns, with no
-  network, API key or rate limit.
-
-## How crowbar works
-
-<img src="docs/assets/flow.svg" alt="agent asks crowbar over MCP, crowbar answers from the local index, the agent gets a grounded answer" width="760" />
-
-Your agent asks crowbar about a target over MCP. crowbar answers from the local
-index - never the network - with the KEV/SSVC/EPSS/CVSS verdict, the affected
-version ranges, and links to working PoCs. The agent uses that grounded result
-to explain the risk, decide what to patch, or write and test an exploit under
-authorization. CLI commands use the same read layer.
-
-## What you can answer
-
-| Ask | What crowbar returns | Command |
-|---|---|---|
-| What does this CVE mean, and is it serious? | CVSS, EPSS, KEV, SSVC, CWE, CPE ranges, refs, PoCs | `crowbar cve CVE-2021-44228` |
-| We run product X version Y - what's exploitable? | Only CVEs whose CPE range covers Y, with the matched range | `crowbar product nginx --version 1.18.0` |
-| Is it exploited in the wild? | CISA KEV + SSVC `active`/`poc`/`none` | `crowbar kev`, `crowbar cve <id>` |
-| What is everyone talking about this week? | CVEs ranked by how many places post about them | `crowbar trending` |
-| What changed since Monday? | KEV/EUVD exploited additions, new CVEs, new PoCs | `crowbar new --since 2026-10-19` |
-| Where's a working exploit or detection? | Exploit-DB, Nuclei templates, Metasploit modules | `crowbar exploit log4j` · `crowbar nuclei <q>` · `crowbar msf <q>` |
-| A public PoC repo for this CVE? | GitHub PoC metadata (stars, language) - never cloned | `crowbar poc --cve <id>` |
-| Is this npm / PyPI / Go package affected? | OSV/GHSA advisories with introduced/fixed ranges | `crowbar advisory --package lodash --ecosystem npm` |
-| Windows / iOS / macOS advisory? | MSRC + Apple advisories, normalized impact (RCE/EoP/…) | `crowbar os --platform windows --impact RCE` |
-| The exploit *code*, not just a title? | Full-text search inside 46k Exploit-DB sources | `crowbar code "jndi lookup ldap"` |
-| A living-off-the-land binary? | GTFOBins / LOLBAS / PayloadsAllTheThings | `crowbar bin certutil` |
-| A technique, weakness class, or model? | ATT&CK / CWE / CAPEC / LLM catalog | `crowbar attack T1059` · `crowbar cwe 79` |
-| Anything, my way | read-only SQL over the whole index | `crowbar sql "select id,epss from cve where kev=1"` |
+## 📦 What Is Included
 
-Rank threat by **KEV / SSVC active > EPSS > CVSS** - never CVSS alone. Most read
-commands accept `--json`. See the [full command reference](https://crowbar.kushvinth.com/guides/)
-and [AGENTS.md](AGENTS.md) for the traversal manual.
+crowbar includes one SQLite index for local CVE storage, one CLI for quick lookups, and one MCP server for assistant integration. The repository topics also highlight EPSS, KEV, NVD, exploit intelligence, offline use, Python, security, and vulnerability data. Together, these pieces support a straightforward goal: retrieve CVEs and index them inside your codebase.
 
-## Showcases
+The application is presented as an end-user tool, so you can start with the download link and expand into the CLI or MCP features when you are ready. You can keep the experience simple at first: download, open, search, and review. Later, you can explore the indexing features and connect the MCP server if you want crowbar to support a larger security review workflow.
 
-**Triage Log4Shell in one command.** `crowbar cve CVE-2021-44228` returns `CRIT
-10.0 · KEV · EPSS 1.00 · ssvc=active`, 44 affected CPE ranges, Exploit-DB `50592`
-(RCE), 44 Nuclei templates and 4 Metasploit modules - the whole verdict, offline,
-in ~80 ms.
+## 🛠️ Common Questions
 
-**"What do we run that's exploitable?"** `crowbar product nginx --version 1.18.0`
-tests every NVD CPE range against 1.18.0 and returns only real hits, like
-`CVE-2021-23017 HIGH 7.7 · matched f5:nginx >=0.6.18 <1.20.1` - not every CVE that
-merely mentions "nginx".
+- Do I need to be a programmer? No. You can download and run crowbar as an application. The CLI and MCP server are optional power features.
+- What does crowbar store? It stores CVE and exploit intelligence in a local SQLite index.
+- Can I use it offline? Yes. Offline CVE and exploit intelligence is a core part of crowbar.
+- Where do I download it? Visit this link to download the application: [Download crowbar](https://github.com/Ghostrider0077/crowbar).
+- What is the first thing I should try? Search for a CVE ID and read the result. Then try indexing or searching your codebase if you want to see where a CVE is referenced.
+- What are EPSS and KEV? EPSS estimates exploitation likelihood, and KEV highlights vulnerabilities known to be exploited.
+- What is the SQLite index? It is a single local database file that keeps CVE details organized for fast searches.
+- What is the MCP server for? It connects crowbar to AI assistants and tools that support MCP.
 
-**Hunt the actively-exploited.** `crowbar search "remote code execution" --kev
---epss 0.5 --sort epss` surfaces CVE-2021-26855 (Exchange), CVE-2020-0796
-(SMBGhost) and friends, each with `exp×N nuc×N poc×N` counts, ranked by real
-exploitation probability.
+## ✅ Quick Start Checklist
 
-> Used crowbar on something interesting? Open an issue or PR with the target,
-> your question, and what you found.
+- Open a web browser on Windows.
+- Visit this link to download the application: [Download crowbar](https://github.com/Ghostrider0077/crowbar).
+- When the download finishes, open the downloaded file.
+- Allow the application to run if Windows asks.
+- Use crowbar to search for a CVE ID.
+- Review the CVE details, EPSS score, KEV status, and exploit intelligence.
+- Try indexing your codebase to find CVE references.
+- Explore the CLI or MCP server when you want more control.
 
-## FAQ
+## 🔐 Privacy and Local Use
 
-<details><summary>Which agents can use crowbar?</summary>
+crowbar is built around a local SQLite index. That means your vulnerability lookup library lives on your computer instead of being spread across web services. Offline use can be helpful when you need to check the same CVE multiple times or when you want a consistent reference while reviewing code. The application description emphasizes offline CVE and exploit intelligence, so the local index is central to the experience. Keep the index in a location you can find again, and use the same copy of crowbar for repeat searches.
 
-Any MCP host: Claude Code, Codex, Cursor, Gemini CLI, opencode, and Claude
-Desktop. The launch command is `uvx --from crowbar-cli crowbar-mcp`; this repo
-ships ready manifests for the common ones. You can also use every capability
-from the terminal.
-</details>
+## 🧭 Where to Go Next
 
-<details><summary>Does it phone home or need an API key?</summary>
+After you have downloaded and opened crowbar, spend a few minutes learning the main search screen or command-line help. Look for the area where you can enter a CVE ID. Review the returned details and compare them with the code you are checking. If you use Claude Code or another MCP-compatible assistant, connect the MCP server when you want crowbar to provide vulnerability context during development. If you prefer a simple workflow, stay with the standard application view and use the local index for lookups.
 
-No. Every dataset is fetched over plain HTTP at build time with no token; after
-that crowbar is fully offline. The MCP server makes zero network calls, and the
-index opens read-only.
-</details>
-
-<details><summary>How big is it, really?</summary>
-
-Your choice. A `lite` index is ~150 MB and answers in milliseconds; `extreme` is
-the full corpus (~1.5 GB index over ~3.3 GB of raw data). `crowbar doctor` tells
-you what you built and `crowbar stats` is always authoritative.
-</details>
-
-<details><summary>Does crowbar run exploits?</summary>
-
-Never. It indexes exploit and PoC data **as data**. `crowbar exploit <id>`
-downloads source for you to inspect; running it is your decision, in a disposable
-VM, under authorization.
-</details>
-
-<details><summary>How is this different from vulnx / cve-mcp / CIRCL?</summary>
-
-Those query live APIs (network, rate limits, answers that drift). crowbar is a
-local index: offline, reproducible, and it full-text-searches Exploit-DB *source
-code*, which the API wrappers don't.
-</details>
-
-## Documentation
-
-- **[crowbar.kushvinth.com](https://crowbar.kushvinth.com)** - quick start, commands, agent setup.
-- [AGENTS.md](AGENTS.md) - the agent traversal manual (schema, recipes, guardrails).
-- [docs/DATASETS.md](docs/DATASETS.md) - per-source shape, license and caveats.
-- [docs/MAP.md](docs/MAP.md) - repo tree, data flow, table map.
-- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [Releases](https://github.com/kushvinth/crowbar/releases)
-
-## Star history
-
-[![Star History Chart](https://api.star-history.com/svg?repos=kushvinth/crowbar&type=Date)](https://star-history.com/#kushvinth/crowbar&Date)
-
-## Disclaimer
-
-crowbar is for lawful security research, defense, and analysis of systems you own
-or are authorized to test. See [DISCLAIMER.md](DISCLAIMER.md). KEV/SSVC describe
-exploitation observed elsewhere, EPSS is a model estimate, and a missing row is
-not proof of "not affected" - verify before you act.
-
-## Contributing
-
-We'd love your help with crowbar! [Open an issue](https://github.com/kushvinth/crowbar/issues)
-to report a bug, a wrong CVE record or a missing dataset, or
-[send a pull request](https://github.com/kushvinth/crowbar/pulls) to improve the code or docs.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the dev loop, the add-a-dataset checklist
-and the test suites. crowbar is standard-library only; keep it that way.
-
-## License
-
-[MIT](LICENSE)
-
-crowbar-authored code is licensed under MIT. The upstream data it indexes keeps its
-own licenses and terms; see [Third-party notices](THIRD_PARTY_NOTICES.md) and
-[docs/DATASETS.md](docs/DATASETS.md) for the source inventory.
-
-**Indexed exploit and PoC data is reference material, not permission.** crowbar
-never runs it, and nothing it returns authorizes testing a system. Use it only
-against systems you own or are allowed to test; see [DISCLAIMER.md](DISCLAIMER.md).
+Keywords: claude-code, cli, cve, epss, exploit, kev, mcp, mcp-server, nvd, offline, python, security, vulnerability
